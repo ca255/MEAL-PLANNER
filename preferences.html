@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEAL PLANNER - Preferences</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .preferences-container {
+            max-width: 600px;
+            margin: 20px auto;
+            background: #2d2d2d;
+            border: 1px solid #444;
+            padding: 30px;
+        }
+        
+        .pref-section {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #444;
+        }
+        
+        .pref-section h3 {
+            color: #ffd700;
+            margin-bottom: 20px;
+        }
+        
+        .pref-row {
+            margin-bottom: 15px;
+        }
+        
+        .pref-row label {
+            display: block;
+            margin-bottom: 5px;
+            color: #ccc;
+        }
+        
+        .pref-row input, .pref-row select {
+            width: 100%;
+            padding: 10px;
+            background: #3d3d3d;
+            border: 1px solid #555;
+            color: white;
+        }
+        
+        .checkbox-group {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        
+        .checkbox-group label {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ccc;
+        }
+        
+        .pref-actions {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .saved-message {
+            color: #4CAF50;
+            margin-top: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-utensils"></i> MEAL PLANNER
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">Discover</a>
+                <a href="favorites.html" class="nav-item">Favorites</a>
+                <a href="planner.html" class="nav-item">Meal Planner</a>
+                <a href="preferences.html" class="nav-item active">Preferences</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Preferences</h1>
+            </header>
+
+            <div class="preferences-container">
+                <!-- Dietary Restrictions -->
+                <div class="pref-section">
+                    <h3>Dietary Restrictions</h3>
+                    <div class="checkbox-group" id="dietary-group">
+                        <label><input type="checkbox" value="vegetarian"> Vegetarian</label>
+                        <label><input type="checkbox" value="vegan"> Vegan</label>
+                        <label><input type="checkbox" value="gluten-free"> Gluten Free</label>
+                        <label><input type="checkbox" value="dairy-free"> Dairy Free</label>
+                        <label><input type="checkbox" value="nut-free"> Nut Free</label>
+                        <label><input type="checkbox" value="halal"> Halal</label>
+                    </div>
+                </div>
+
+                <!-- Allergies -->
+                <div class="pref-section">
+                    <h3>Allergies</h3>
+                    <div class="checkbox-group" id="allergies-group">
+                        <label><input type="checkbox" value="peanuts"> Peanuts</label>
+                        <label><input type="checkbox" value="tree-nuts"> Tree Nuts</label>
+                        <label><input type="checkbox" value="shellfish"> Shellfish</label>
+                        <label><input type="checkbox" value="eggs"> Eggs</label>
+                        <label><input type="checkbox" value="soy"> Soy</label>
+                        <label><input type="checkbox" value="wheat"> Wheat</label>
+                    </div>
+                </div>
+
+                <!-- Calorie Goals -->
+                <div class="pref-section">
+                    <h3>Daily Calorie Goals</h3>
+                    <div class="pref-row">
+                        <label>Breakfast Calorie Target</label>
+                        <input type="number" id="breakfast-cal" min="0" max="2000" value="400">
+                    </div>
+                    <div class="pref-row">
+                        <label>Lunch Calorie Target</label>
+                        <input type="number" id="lunch-cal" min="0" max="2000" value="600">
+                    </div>
+                    <div class="pref-row">
+                        <label>Dinner Calorie Target</label>
+                        <input type="number" id="dinner-cal" min="0" max="2000" value="700">
+                    </div>
+                    <div class="pref-row">
+                        <label>Snack Calorie Target</label>
+                        <input type="number" id="snack-cal" min="0" max="1000" value="200">
+                    </div>
+                </div>
+
+                <!-- Meal Preferences -->
+                <div class="pref-section">
+                    <h3>Meal Preferences</h3>
+                    <div class="pref-row">
+                        <label>Default Meal View</label>
+                        <select id="default-view">
+                            <option value="grid">Grid View</option>
+                            <option value="list">List View</option>
+                        </select>
+                    </div>
+                    <div class="pref-row">
+                        <label>Default Cuisine</label>
+                        <select id="default-cuisine">
+                            <option value="">Any</option>
+                            <option value="Italian">Italian</option>
+                            <option value="French">French</option>
+                            <option value="Japanese">Japanese</option>
+                            <option value="Chinese">Chinese</option>
+                            <option value="Mexican">Mexican</option>
+                            <option value="Thai">Thai</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="pref-actions">
+                    <button id="save-preferences" class="btn btn-primary">SAVE PREFERENCES</button>
+                    <button id="reset-preferences" class="btn btn-outline">RESET TO DEFAULT</button>
+                </div>
+
+                <div id="save-message" class="saved-message"></div>
+            </div>
+        </main>
+    </div>
+
+    <script src="preferences.js"></script>
+</body>
+</html>

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEAL PLANNER - Planner</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        .planner-container {
+            padding: 20px;
+        }
+        
+        .week-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+            background: #2d2d2d;
+            border: 1px solid #444;
+        }
+        
+        .grid-header {
+            background: #3d3d3d;
+            padding: 15px;
+            font-weight: bold;
+            color: #ffd700;
+            text-align: center;
+            border-bottom: 2px solid #ffd700;
+        }
+        
+        .time-slot {
+            background: #3d3d3d;
+            padding: 15px;
+            color: #ccc;
+            text-align: center;
+            border-right: 1px solid #444;
+        }
+        
+        .meal-cell {
+            background: #2d2d2d;
+            padding: 10px;
+            min-height: 100px;
+            border: 1px solid #444;
+            position: relative;
+        }
+        
+        .meal-cell.has-meal {
+            background: #3d3d3d;
+            border-left: 3px solid #ffd700;
+        }
+        
+        .meal-name {
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 5px;
+        }
+        
+        .meal-notes {
+            font-size: 12px;
+            color: #aaa;
+            margin-bottom: 5px;
+        }
+        
+        .cell-actions {
+            position: absolute;
+            bottom: 5px;
+            right: 5px;
+            display: flex;
+            gap: 5px;
+        }
+        
+        .cell-btn {
+            background: transparent;
+            border: 1px solid #666;
+            color: #999;
+            width: 24px;
+            height: 24px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .cell-btn:hover {
+            border-color: #ffd700;
+            color: #ffd700;
+        }
+        
+        .add-meal-form {
+            background: #2d2d2d;
+            border: 1px solid #444;
+            padding: 20px;
+            margin-top: 30px;
+        }
+        
+        .form-row {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .form-row input, .form-row select, .form-row textarea {
+            flex: 1;
+            padding: 10px;
+            background: #3d3d3d;
+            border: 1px solid #555;
+            color: white;
+        }
+        
+        .form-row textarea {
+            min-height: 80px;
+        }
+        
+        .favorites-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .favorite-item {
+            background: #3d3d3d;
+            border: 1px solid #555;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .favorite-item:hover {
+            border-color: #ffd700;
+            color: #ffd700;
+        }
+
+        .add-meal-form {
+          position: relative;
+          z-index: 5;
+        }
+        
+        .week-grid {
+          position: relative;
+          z-index: 1;
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="logo">
+                <i class="fas fa-utensils"></i> MEAL PLANNER
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="index.html" class="nav-item">Discover</a>
+                <a href="favorites.html" class="nav-item">Favorites</a>
+                <a href="planner.html" class="nav-item active">Meal Planner</a>
+                <a href="preferences.html" class="nav-item">Preferences</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="content-header">
+                <h1>Meal Planner</h1>
+                <p>Plan your meals for the week</p>
+            </header>
+
+            <div class="planner-container">
+                <!-- Week selector -->
+                <div style="margin-bottom: 20px;">
+                    <select id="week-select" class="filter-select" style="width: 200px;">
+                        <option value="current">Current Week</option>
+                        <option value="next">Next Week</option>
+                    </select>
+                </div>
+
+                <!-- Meal plan grid -->
+                <div id="meal-grid" class="week-grid">
+                    <!-- Will be populated by JS -->
+                </div>
+
+                <!-- Quick add from favorites -->
+                <div style="margin: 20px 0;">
+                    <h3>Quick Add from Favorites</h3>
+                    <div id="favorites-quick" class="favorites-list"></div>
+                </div>
+
+                <!-- Add/Edit meal form -->
+                <div class="add-meal-form">
+                    <h3 id="form-title">Add New Meal Plan</h3>
+                    <div class="form-row">
+                        <select id="meal-day" class="filter-select">
+                            <option value="Monday">Monday</option>
+                            <option value="Tuesday">Tuesday</option>
+                            <option value="Wednesday">Wednesday</option>
+                            <option value="Thursday">Thursday</option>
+                            <option value="Friday">Friday</option>
+                            <option value="Saturday">Saturday</option>
+                            <option value="Sunday">Sunday</option>
+                        </select>
+                        <select id="meal-time" class="filter-select">
+                            <option value="Breakfast">Breakfast</option>
+                            <option value="Lunch">Lunch</option>
+                            <option value="Dinner">Dinner</option>
+                            <option value="Snack">Snack</option>
+                        </select>
+                    </div>
+                    <div class="form-row">
+                        <input type="text" id="meal-name" placeholder="Meal Name">
+                    </div>
+                    <div class="form-row">
+                        <textarea id="meal-notes" placeholder="Notes (ingredients, prep time, etc.)"></textarea>
+                    </div>
+                    <div class="form-row">
+                        <button id="save-meal" type="button" class="btn btn-primary">Save to Plan</button>
+                        <button id="cancel-edit" type="button" class="btn btn-outline" style="display: none;">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="planner.js"></script>
+</body>
+</html>
